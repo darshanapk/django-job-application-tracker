@@ -91,7 +91,7 @@ job_application_tracker/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/darshanapk/django-job-application-tracker.git
 cd job_application_tracker
 ```
 
