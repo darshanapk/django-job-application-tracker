@@ -1,0 +1,190 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Companies | Job Tracker{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+
+        <div>
+            <h3>Companies</h3>
+            <p class="text-muted">
+                Manage your company directory
+            </p>
+        </div>
+
+        <a href="{% url 'company_create' %}"
+           class="btn btn-primary align-self-start align-self-sm-auto">
+            <i class="bi bi-plus-lg"></i>
+            Add Company
+        </a>
+
+    </div>
+
+
+    <!-- Search -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET" class="row g-3">
+
+               <div class="col-12 col-md-9">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search company, location or industry..."
+                        value="{{ search }}"
+                    >
+
+                </div>
+
+            <div class="col-12 col-md-3 d-flex flex-column flex-sm-row gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                    <a href="{% url 'company_list' %}"
+                    class="btn btn-secondary">
+                        Reset
+                    </a>
+
+            </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Company Table -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Location</th>
+                            <th>Industry</th>
+                            <th>Website</th>
+                            <th>Applications</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for company in page_obj %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    <a href="{% url 'company_detail' company.pk %}"
+                                       class="text-decoration-none">
+                                        {{ company.name }}
+                                    </a>
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ company.location|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ company.industry|default:"-" }}
+                            </td>
+
+                            <td>
+
+                                {% if company.website %}
+
+                                    <a href="{{ company.website }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Visit Website
+                                    </a>
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                               {{ company.application_count }}
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'company_update' company.pk %}"
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                <a href="{% url 'company_delete' company.pk %}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="6"
+                                class="text-center text-muted py-4">
+
+                                No companies found.
+
+                                <br>
+
+                                <a href="{% url 'company_create' %}">
+                                    Add your first company
+                                </a>
+
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+           {% include 'partials/pagination.html' %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

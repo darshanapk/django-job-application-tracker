@@ -1,0 +1,171 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Job Applications{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+
+        <div>
+            <h3>Job Applications</h3>
+            <p class="text-muted">
+                Manage and track your job applications
+            </p>
+        </div>
+
+        <a href="{% url 'application_create' %}"
+           class="btn btn-primary align-self-start align-self-sm-auto">
+            <i class="bi bi-plus-lg"></i>
+            Add Application
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <form method="GET" class="row g-3">
+
+                <div class="col-12 col-md-6">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Search company, job title..."
+                           value="{{ search }}">
+                </div>
+
+                <div class="col-12 col-md-3">
+
+                    <select name="status" class="form-select">
+
+                        <option value="">All Statuses</option>
+
+                        {% for value, label in status_choices %}
+
+                            <option value="{{ value }}"
+                                {% if selected_status == value %}
+                                    selected
+                                {% endif %}>
+                                {{ label }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-12 col-md-3 d-flex flex-column flex-sm-row gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Search / Filter
+                    </button>
+
+                    <a href="{% url 'application_list' %}"
+                    class="btn btn-secondary">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Location</th>
+                            <th>Work Mode</th>
+                            <th>Status</th>
+                            <th>Applied Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in page_obj %}
+
+                            <tr>
+
+                                <td>
+                                    {{ application.company.name }}
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        {{ application.job_title }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ application.location|default:"-" }}
+                                </td>
+
+                                <td>
+                                    {{ application.get_work_mode_display }}
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-primary">
+                                        {{ application.get_status_display }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ application.applied_date|default:"-" }}
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'application_update' application.pk %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <a href="{% url 'application_delete' application.pk %}"
+                                       class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center text-muted py-4">
+                                    No job applications found.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+
+            {% include 'partials/pagination.html' %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

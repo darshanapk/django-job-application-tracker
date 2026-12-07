@@ -1,0 +1,269 @@
+/* ==================================================
+   GLOBAL APPLICATION STYLING
+================================================== */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --page-background: #f5f7fb;
+    --card-radius: 12px;
+    --border-color: #e9ecef;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--page-background);
+    color: #212529;
+    min-height: 100vh;
+}
+
+/* ==================================================
+   NAVBAR
+================================================== */
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+}
+
+/* ==================================================
+   CARDS
+================================================== */
+
+.card {
+    border: none;
+    border-radius: var(--card-radius);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+/* ==================================================
+   DASHBOARD
+================================================== */
+
+.dashboard-stat-card {
+    min-height: 125px;
+}
+
+.dashboard-stat-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dashboard-stat-card h3 {
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+}
+
+/* ==================================================
+   TABLES
+================================================== */
+
+.table-responsive {
+    border-radius: var(--card-radius);
+}
+
+.table {
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    font-size: 0.9rem;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ==================================================
+   FORMS
+================================================== */
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    padding: 0.55rem 0.75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+textarea.form-control {
+    min-height: 100px;
+}
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+.btn {
+    border-radius: 7px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:focus-visible,
+.page-link:focus-visible {
+    outline: 3px solid rgba(13, 110, 253, 0.3);
+    outline-offset: 2px;
+}
+
+/* ==================================================
+   PAGINATION
+================================================== */
+
+.pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+}
+
+.page-link {
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+/* ==================================================
+   ALERTS AND EMPTY STATES
+================================================== */
+
+.alert {
+    border: none;
+    border-radius: 9px;
+}
+
+.empty-state {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--secondary-color);
+}
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 991.98px) {
+
+    .navbar .nav-link {
+        padding: 0.65rem 0;
+    }
+
+    .dashboard-stat-card {
+        min-height: 110px;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    body {
+        font-size: 0.95rem;
+    }
+
+    h3 {
+        font-size: 1.35rem;
+    }
+
+    h4 {
+        font-size: 1.2rem;
+    }
+
+    .container-fluid {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .dashboard-stat-card {
+        min-height: 100px;
+    }
+
+    .chart-container {
+        min-height: 230px;
+    }
+
+    .table {
+        min-width: 650px;
+    }
+
+    .btn {
+        font-size: 0.875rem;
+    }
+
+    .pagination .page-link {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .dashboard-stat-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .dashboard-stat-card p {
+        font-size: 0.8rem;
+    }
+
+    .chart-container {
+        min-height: 200px;
+    }
+
+    .pagination {
+        gap: 2px;
+    }
+
+    .pagination .page-link {
+        padding: 0.3rem 0.45rem;
+    }
+}
